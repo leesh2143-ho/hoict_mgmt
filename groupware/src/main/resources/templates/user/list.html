@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>사용자 목록</title>
+    <th:block th:replace="~{layout/header :: headerFragment}"></th:block>
+</head>
+<body>
+<div class="container">
+    <h2>사용자 목록</h2>
+    <!-- 검색 폼 -->
+    <div class="row mb-3">
+        <div class="col-md-4">
+            <input type="text" id="searchId" class="form-control" placeholder="ID로 검색">
+        </div>
+        <div class="col-md-4">
+            <input type="text" id="searchName" class="form-control" placeholder="이름으로 검색">
+        </div>
+        <div class="col-md-4">
+            <button id="searchBtn" class="btn btn-primary">검색</button>
+        </div>
+    </div>
+
+    <!-- 사용자 목록 테이블 -->
+    <table class="table table-striped">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>이름</th>
+            <th>이메일</th>
+            <th>소속</th>
+            <th>입사년월</th>
+            <th>활성상태</th>
+        </tr>
+        </thead>
+        <tbody id="user-table-body">
+        <!-- 사용자 데이터가 여기에 동적으로 추가됩니다. -->
+        </tbody>
+    </table>
+
+    <!-- 페이지네이션 -->
+    <nav>
+        <ul class="pagination justify-content-center" id="pagination">
+            <!-- 페이지네이션 버튼이 여기에 동적으로 추가됩니다. -->
+        </ul>
+    </nav>
+
+    <a href="/user/form" class="btn btn-success">사용자 등록</a>
+</div>
+
+<th:block th:replace="~{layout/footer :: footerFragment}"></th:block>
+<script src="/js/user-list.js"></script>
+</body>
+</html>

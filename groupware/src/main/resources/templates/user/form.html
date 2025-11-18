@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>사용자 등록/수정</title>
+    <th:block th:replace="~{layout/header :: headerFragment}"></th:block>
+</head>
+<body>
+<div class="container">
+    <h2 id="form-title">사용자 등록</h2>
+    <form id="user-form">
+        <input type="hidden" id="id" name="id">
+        <div class="mb-3">
+            <label for="id-display" class="form-label">ID</label>
+            <input type="text" id="id-display" name="id-display" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label for="employeeId" class="form-label">사번</label>
+            <input type="text" id="employeeId" name="employeeId" class="form-control">
+        </div>
+        <div class="mb-3">
+            <label for="name" class="form-label">이름</label>
+            <input type="text" id="name" name="name" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label for="workTypeCode" class="form-label">근무유형</label>
+            <select id="workTypeCode" name="workTypeCode" class="form-select" required></select>
+        </div>
+        <div class="mb-3">
+            <label for="email" class="form-label">이메일</label>
+            <input type="email" id="email" name="email" class="form-control">
+        </div>
+        <div class="mb-3">
+            <label for="phoneNumber" class="form-label">휴대폰번호</label>
+            <input type="text" id="phoneNumber" name="phoneNumber" class="form-control">
+        </div>
+        <div class="mb-3">
+            <label for="departmentCode" class="form-label">소속</label>
+            <select id="departmentCode" name="departmentCode" class="form-select" required></select>
+        </div>
+        <div class="mb-3">
+            <label for="hireDate" class="form-label">입사년월</label>
+            <input type="text" id="hireDate" name="hireDate" class="form-control" placeholder="YYYY-MM">
+        </div>
+        <div class="mb-3">
+            <label for="address" class="form-label">주소</label>
+            <input type="text" id="address" name="address" class="form-control">
+        </div>
+        <div class="mb-3">
+            <label for="isActive" class="form-label">활성상태</label>
+            <select id="isActive" name="isActive" class="form-select">
+                <option value="1">활성</option>
+                <option value="0">비활성</option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary">저장</button>
+        <a href="/user/list" class="btn btn-secondary">목록</a>
+        <button type="button" id="deleteBtn" class="btn btn-danger" style="display: none;">삭제</button>
+    </form>
+</div>
+
+<th:block th:replace="~{layout/footer :: footerFragment}"></th:block>
+<script src="/js/user-form.js"></script>
+</body>
+</html>
