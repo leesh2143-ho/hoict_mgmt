@@ -1,0 +1,16 @@
+
+# Maven
+target/
+*.jar
+*.war
+*.ear
+
+# Log files
+*.log
+
+# IDE files
+.idea/
+*.iml
+.classpath
+.project
+.settings/
